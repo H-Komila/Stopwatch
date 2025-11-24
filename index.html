@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <title>Loaders</title>
+</head>
+
+<body>
+
+    
+
+<h1 id="myH1">Stopwatch</h1>
+
+
+    <div class="headers">
+        <div id="container">
+            <div id="display">
+                00:00:00:00
+            </div>
+
+            <div id="controls">
+                <button id="startBtn" onclick="start()">Start</button>
+                <button id="stopBtn" onclick="stop()">Stop</button>
+                <button id="resetBtn" onclick="reset()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById("display");
+        let timer = null;
+        let startTime = 0;
+        let elapsedTime = 0;
+        let isRunning = false;
+        
+        
+        
+        function start() {
+            if (!isRunning) {
+                startTime = Date.now() - elapsedTime;
+                timer = setInterval(update, 10);
+                isRunning = true;
+            }
+        }
+
+        function stop() {
+            if (isRunning) {
+                clearInterval(timer);
+                elapsedTime = Date.now() - startTime; 
+                isRunning = false; 
+            }
+        }
+
+        function reset() {
+            clearInterval(timer);
+            startTime = 0;
+            elapsedTime = 0;
+            isRunning = false; 
+            display.textContent = "00:00:00:00";
+        }
+
+        function update() {
+            const currentTime = Date.now();
+            elapsedTime = currentTime - startTime;
+
+            let hours = Math.floor(elapsedTime / (1000 * 60 * 60));
+            let minutes = Math.floor(elapsedTime / (1000 * 60) % 60);
+            let seconds = Math.floor(elapsedTime / 1000 % 60);
+            let milliseconds = Math.floor(elapsedTime % 1000 / 10); 
+
+            hours = String(hours).padStart(2, "0");
+            minutes = String(minutes).padStart(2, "0"); 
+            seconds = String(seconds).padStart(2, "0"); 
+            milliseconds = String(milliseconds).padStart(2, "0"); 
+
+            display.textContent = `${hours}:${minutes}:${seconds}:${milliseconds}`;
+        }
+    </script>
+
+
+
+  <span class="span2">
+<a class="btn" href="#" onclick="goPage('clock.html')">clock sahifa</a>
+
+<div class="loader" id="loader"></div>
+       </span>
+
+
+
+
+
+
+
+
+
+
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
